@@ -28,6 +28,13 @@ If the format is open, use the context. Choose PPTX for collaborative editing in
 
 Use a white 16:9 canvas, near-black type and one blue accent by default. Reserve a second color for a meaningful distinction. Mark comparisons with labels, line styles or symbols as well as color. A graph on the left and the inference on the right is a useful starting point.
 
-Follow the requested typography first. For a new deck, use a readable sans-serif for prose, a Gothic face for Japanese, DejaVu Serif for Latin graph labels and table numbers, and Computer Modern for equations, including those in figures. Verify glyph coverage. Start around 24–28 pt for titles, 20 pt for body text, 16–18 pt for axes and 12–14 pt for citations, then verify at presentation size.
+Users can freely change any font, including for a single element. Apply their choices only where requested and respect supplied templates and venue requirements. Use the following defaults for unspecified roles across PowerPoint, HTML and new figures.
+
+- Use a readable Gothic (sans-serif) face for Japanese headings and body text. Use a readable sans-serif for other prose.
+- Use `DejaVu Serif` for Latin letters and digits in figures and charts, including tick labels and legends, and for numeric table values.
+- Use `Computer Modern` for entire mathematical expressions, including variables, digits, operators and indices. This takes precedence inside figures, charts and tables. For example, use it for the entire column formula $h^2/4$ and use DejaVu Serif for the value 0.0625 below it.
+- In Matplotlib, set `font.family="DejaVu Serif"` and `mathtext.fontset="cm"`. Mark formulas with `$...$` and select a Japanese Gothic font for Japanese labels.
+
+Start around 24–28 pt for titles, 20 pt for body text, 16–18 pt for axes and 12–14 pt for citations. Verify the rendered fonts and glyphs at presentation size.
 
 Open the saved result. Check every page for clipping, overlap, incorrect glyphs, illegible legends and unwanted example content. Verify the format-specific behavior in the appropriate reference. Report the outputs, checks performed and any remaining manual steps or untested environments.

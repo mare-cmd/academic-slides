@@ -59,6 +59,16 @@ $academic-slides 添付のPowerPointを卒論審査用に改訂して．
 
 スキルには作成手順とテンプレートが含まれます．PowerPointやアドインは自動でインストールされません．[PptxGenJSで4枚を作る例](slide_patterns.md) と [発表の組み立て方](content_guidelines.md) も参照できます．
 
+## フォント
+
+**フォントは自由に変更できます．** Codexに「日本語の見出しだけ游ゴシックにして」のように依頼すれば，指定した箇所だけ変更できます．テンプレートや提出先の規定がある場合は，そちらを優先します．
+
+PowerPointとHTMLの[既定のフォント](SKILL.md#design-and-verification)は，日本語の本文・見出しがゴシック体，図・グラフ内の英数字と表の数値が **DejaVu Serif**，図表内を含む数式全体が **Computer Modern** です．例えば，表の見出しの $h^2/4$ は Computer Modern，その下の数値 0.0625 は DejaVu Serif で表示します．
+
+作例を自分で編集する場合は，[HTML](docs/ja.html)のCSS変数 `--sans`（本文・見出し），`--data`（図表の英数字），`--math`（数式）を変更します．[PowerPointの作例](slide_patterns.md)では，本文・見出しの `fontFace` と，図表用の `data`，数式用の `math` を変更できます．
+
+HTMLの作例には両書体の一部の文字を埋め込んでいます．PowerPointでは，発表用のPCでフォントが使えるか，数式が正しく表示されるかを確認してください．
+
 ## 謝辞とライセンス
 
 [Gabberflast氏のacademic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill/tree/9f2b703ffe8d1449851617665ab1ffb3516d54ac) をもとに，Codex向けの作成手順，発表者ツール付きの単体HTML，英語と日本語の作例，IguanaTeXを使った数式の扱いを加えた独立版です．元の参考PDFはリンク先のプロジェクトで参照できます．

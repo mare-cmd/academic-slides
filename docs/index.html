@@ -26,8 +26,9 @@ a {color:inherit;text-underline-offset:.16em}
 h1,h2,p,figure {margin:0}
 strong,th {font-weight:700}
 /* Italic variables and upright digits, operators and units. */
-.math,var,sub,.axis tspan {font-family:var(--math);font-weight:400;font-synthesis:none}
-var,.axis tspan {font-style:italic}
+.num,output {font-family:var(--data)}
+.math,.equation,var,.variable {font-family:var(--math);font-weight:400;font-synthesis:none}
+var,.variable {font-style:italic}
 .math {white-space:nowrap}
 sub {font-size:.72em;line-height:0}
 .a {color:var(--a)} .b {color:var(--b)} .miss {color:var(--miss)}
@@ -63,7 +64,7 @@ h1 {font-size:60px;line-height:1.35;margin:40px 0}
 .split p {margin:0 0 30px;line-height:1.65}
 .chart {display:block;width:100%;max-height:460px;font:24px var(--data);overflow:visible}
 .chart text {fill:var(--ink)}
-.chart .variable {font:italic 30px var(--math)}
+.chart .variable {font-size:30px}
 .chart .grid {stroke:#d3d9df;stroke-width:1}
 .chart .rule {stroke:var(--ink);stroke-width:1.8}
 .chart .curve {stroke:var(--ink);stroke-width:4;fill:none}
@@ -71,10 +72,9 @@ h1 {font-size:60px;line-height:1.35;margin:40px 0}
 .chart .measure {fill:var(--miss);stroke:white;stroke-width:9;paint-order:stroke}
 .chart .point {fill:var(--b);stroke:white;stroke-width:1.5}
 figcaption {text-align:center;font-size:22px;margin-top:10px;color:var(--soft)}
-.num,output,table {font-family:var(--data)}
 .math {font-size:1.08em}
 .math sup {font-size:.68em;line-height:0}
-.equation {font:42px/1.45 var(--math);margin:38px 0}
+.equation {font-size:42px;line-height:1.45;margin:38px 0}
 .equation sup {font-size:.65em;line-height:0}
 .key {color:var(--b);font-weight:700}
 .control {display:flex;align-items:center;justify-content:space-between;font-size:27px}
@@ -86,7 +86,7 @@ thead {border-bottom:1.5px solid var(--ink)}
 tr:has([aria-pressed=true]) {background:#eef2f7}
 table button {border-bottom:1px dotted var(--b);color:var(--b);min-width:3em;text-align:left}
 table button[aria-pressed=true] {font-weight:bold}
-.detail {font:26px/1.6 var(--data);margin-top:28px}
+.detail {font-size:26px;line-height:1.6;margin-top:28px}
 .summary {margin:75px 0 0;display:grid;grid-template-columns:235px 1fr;row-gap:38px;font-size:30px;line-height:1.6}
 .summary dt {font-weight:700}
 .summary dd {margin:0}
@@ -306,7 +306,7 @@ footer {max-width:calc(100% - 624px);flex-wrap:wrap;row-gap:3px}
     <p class="lead">Going from two to four intervals reduces the maximum error from <span class="num">0.0625</span> to <span class="num">0.015625</span>.</p>
     <table aria-label="Maximum error by number of intervals">
       <thead><tr><th scope="col">Intervals <var>n</var></th><th scope="col">Spacing <var>h</var></th><th scope="col">Maximum error <span class="math"><var>h</var><sup>2</sup> / 4</span></th></tr></thead>
-      <tbody id="comparison-rows"></tbody>
+      <tbody id="comparison-rows" class="num"></tbody>
     </table>
     <p class="detail">Intervals　<output data-count></output>　　　Maximum error　<output data-error></output></p>
     <footer>Values rounded to six decimal places<span class="instruction">Select a count to update the plot on slide 3.</span></footer>

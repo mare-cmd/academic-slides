@@ -17,7 +17,16 @@ Copy [docs/index.html](../docs/index.html) for English or [docs/ja.html](../docs
 </section>
 ```
 
-Use `.num` for numerical data, `.math` for a formula, `var` for variables and `sub` or `sup` for indices. Keep the source formula in `data-tex` when useful.
+## Apply the [font defaults](../SKILL.md#design-and-verification)
+
+Mark numeric values with `.num`. On an all-numeric table body, put it on `tbody`. Keep prose in the surrounding font. Wrap the **whole formula** in `.math` or `.equation` so digits, operators and indices share the math font. Use `var` for variables. For example, a column can use these cells in its header and data rows.
+
+```html
+<th scope="col">Maximum error <span class="math" data-tex="h^2/4"><var>h</var><sup>2</sup> / 4</span></th>
+<td class="num">0.0625</td>
+```
+
+In an inline SVG, `.chart` supplies the font for labels and ticks. Use `.variable` for an isolated variable and `.math` for an expression on a `text` or `tspan` element. Check the rendered fonts in the browser and the printed PDF when adding new symbols. The embedded subsets have limited coverage.
 
 ## Interactive figures
 

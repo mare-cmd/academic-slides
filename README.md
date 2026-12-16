@@ -58,6 +58,16 @@ TeX source and mark each insertion point.
 
 The skill provides instructions and templates. It does not install PowerPoint or add-ins. For a worked example, follow the [four-slide PptxGenJS example](slide_patterns.md). The [content guide](content_guidelines.md) covers evidence, comparisons, citations and timing.
 
+## Fonts
+
+**You can freely change any of the fonts.** You can also change just one part of the deck by asking Codex, for example, “Use Yu Gothic only for Japanese headings.” Follow any font requirements from your template or venue.
+
+PowerPoint and HTML share the same [typography defaults](SKILL.md#design-and-verification). Japanese headings and prose use a Gothic sans-serif. Latin letters and digits in figures and numeric table values use **DejaVu Serif**. Formulas use **Computer Modern** throughout, including the digits and symbols in a table heading such as $h^2/4$.
+
+To edit the [HTML example](docs/index.html) directly, change the CSS variables `--sans` for prose and headings, `--data` for chart labels and table values, and `--math` for formulas. In the [PowerPoint example](slide_patterns.md), edit `fontFace` for prose and headings, `data` for chart labels and table values, and `math` for formulas.
+
+The HTML examples embed subsets of both serif fonts. For PowerPoint, check the fonts on the presentation computer and inspect the rendered equations.
+
 ## Credits and license
 
 Academic Slides builds on [Gabberflast’s academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill/tree/9f2b703ffe8d1449851617665ab1ffb3516d54ac). This independent adaptation adds a Codex workflow, standalone HTML with presenter tools, English and Japanese examples, and an IguanaTeX handoff. The original reference PDF remains available from the upstream project.

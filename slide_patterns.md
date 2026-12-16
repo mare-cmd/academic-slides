@@ -17,6 +17,8 @@ For a longer talk, use a short section heading when the question changes. Put re
 
 Save the block as `interpolation.cjs` in a project with Node.js and PptxGenJS 4.0.1. Run `node interpolation.cjs` in a fresh output directory. The script writes `interpolation.pptx`. Positions are in inches and type sizes are in points.
 
+The example requests DejaVu Serif and Computer Modern by name. It does not embed them. Check the family names that PowerPoint shows on the presentation computer and adjust `data` and `math` to match the installed faces. The fonts embedded in the HTML demo are local to that file.
+
 ```javascript
 const pptxgen = require("pptxgenjs");
 const deck = new pptxgen();
@@ -26,6 +28,7 @@ deck.author = "academic-slides";
 
 const ink = "181B20", blue = "21568E", gray = "50565D";
 const data = "DejaVu Serif", math = "Computer Modern";
+const formula = text => ({ text, options: { fontFace: math } });
 
 function text(slide, value, x, y, w, h, style = {}) {
   slide.addText(value, {
@@ -66,7 +69,8 @@ graph.addChart(deck.ChartType.line, [{
   catAxisLabelFontSize: 16, valAxisLabelFontSize: 16,
   showCatAxisTitle: true, catAxisTitle: "x", catAxisTitleFontFace: math,
   catAxisTitleFontSize: 19, showValAxisTitle: true, valAxisTitle: "Vertical gap",
-  valAxisTitleFontSize: 16, valAxisMinVal: 0, valAxisMaxVal: 0.3, valAxisMajorUnit: 0.1
+  valAxisTitleFontFace: data, valAxisTitleFontSize: 16,
+  valAxisMinVal: 0, valAxisMaxVal: 0.3, valAxisMajorUnit: 0.1
 });
 text(graph, "With one interval, the gap is", 8.1, 2, 4.5, 1);
 text(graph, "x − x²", 8.1, 3.15, 4.5, 0.8,
@@ -78,11 +82,17 @@ const proof = page("The peak gap depends on the square of the spacing",
   "L joins the endpoints of the interval. The product peaks when both factors " +
   "equal half the interval width.\nEq03   L(x)-x^2=(x-a)(b-x)\n" +
   "Eq04   (h/2)^2=h^2/4");
-text(proof, "On an interval from a to b, let L be the line through the two samples.",
+text(proof, [
+  { text: "On an interval from " }, formula("a"), { text: " to " }, formula("b"),
+  { text: ", let " }, formula("L"), { text: " be the line through the two samples." }
+],
      0.7, 1.5, 11.9, 1);
 text(proof, "L(x) − x² = (x − a)(b − x)", 0.7, 2.6, 11.9, 0.9,
      { fontFace: math, fontSize: 30, objectName: "Eq03" });
-text(proof, "The two factors are nonnegative. Their sum is the width h.",
+text(proof, [
+  { text: "The two factors are nonnegative. Their sum is the width " },
+  formula("h"), { text: "." }
+],
      0.7, 3.75, 11.9, 0.9);
 text(proof, "At the midpoint both factors equal half the width. The maximum is",
      0.7, 4.7, 11.9, 0.9);
@@ -95,8 +105,11 @@ const result = page("Halving the spacing cuts the peak gap by 75%",
   "The coefficient depends on the function. Leave this comparison up for questions.");
 text(result, "We divide the unit interval into equal parts.", 0.7, 1.4, 11.9, 0.7);
 const rows = [1, 2, 4, 8].map(n => [n, 1/n, 1/(4*n*n)].map(String));
-const header = ["Intervals", "Spacing", "Maximum gap"].map(label => ({
-  text: label, options: { fontFace: "Arial", bold: true, color: blue }
+const header = [
+  ["Intervals", "n"], ["Spacing", "h"], ["Maximum gap", "h² / 4"]
+].map(([label, expression]) => ({
+  text: [{ text: label + " " }, formula(expression)],
+  options: { fontFace: "Arial", bold: true, color: blue }
 }));
 result.addTable([header, ...rows], {
   x: 0.7, y: 2.4, w: 11.9, colW: [3.1, 3.5, 5.3], rowH: 0.61,
@@ -117,7 +130,7 @@ deck.writeFile({ fileName: "interpolation.pptx" }).catch(error => {
 
 The named objects `Eq01` through `Eq04` are editable text boxes. Each slide’s notes pair the object name with its TeX source. For a typeset formula, use the source in IguanaTeX or insert a native PowerPoint equation with the supported TeX input. Replace the matching box in place, then save, reopen and test editing the equation. Until then, describe the deliverable as editable text.
 
-- Check that the target computer has the requested fonts and all required glyphs. Inspect superscripts, the minus sign and the inequality signs.
+- Check that the target computer has the requested fonts and all required glyphs. Inspect superscripts, the minus sign and the inequality signs. In the table, verify that the entire formula $h^2/4$ uses your chosen `math` font and the values below it use your `data` font.
 - In the chart, five evenly spaced samples support a category axis. Use a numeric scatter axis for unequal spacing. Verify the embedded worksheet and the midpoint value of 0.25.
 - Read the table at presentation scale. Going from two to four intervals should change the peak gap from 0.0625 to 0.015625. The data are computed directly from the spacing, independently of the chart samples.
 - Confirm that each note follows the right slide. Share speaker notes only when intended.

@@ -12,6 +12,10 @@ Use the available PowerPoint editor or generation tool that supports the request
 
 Use native text, tables and charts when editability matters. Keep chart data with the deck. For a concrete example, see the [four-slide PptxGenJS example](../slide_patterns.md). Scale placements to the actual page and inspect line wrapping in the target fonts.
 
+Apply the [font defaults](../SKILL.md#design-and-verification) to each text run. For example, keep a Japanese column heading in a Gothic face, its formula in Computer Modern and the numeric cells below it in DejaVu Serif. In charts, set both axes' tick labels and titles separately. Give a variable such as $x$ the math font even when the nearby tick values use the data font.
+
+Check that the presentation computer has the fonts and glyphs used by the deck. A font name stored in the PPTX does not guarantee the same rendering on another computer. Export a sample slide to PDF and inspect the fonts used for its chart, table and equations. If PowerPoint substitutes a font, flag it. For a fixed layout, a verified vector figure with outlined labels or a TeX rendering of the formula can preserve the appearance. Keep the editable source.
+
 ## Editable equations
 
 1. Preserve existing equations in their original format. For a new local PowerPoint deck, prefer [IguanaTeX](https://www.jonathanleroux.org/software/iguanatex/) when requested or already available. Check that PowerPoint has loaded the add-in and that its TeX toolchain works.
