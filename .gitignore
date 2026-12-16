@@ -1,0 +1,16 @@
+# Local presentations, generated files and editor settings
+*.pptx
+*.pdf
+*.tex
+*.log
+*.aux
+*.tmp
+.env
+.env.*
+.vscode/
+.idea/
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
