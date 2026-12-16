@@ -2,7 +2,7 @@
 
 **English** · [日本語](README.ja.md)
 
-A Codex skill for research talks, seminars and thesis defenses. Create an editable PowerPoint deck or a single HTML file with speaker notes, a timer and a separate audience window.
+Academic Slides works with both **[Codex](#install-in-codex)** and **[Claude Code](#install-in-claude-code)**. Use the same skill to prepare a research talk, seminar or thesis defense as an editable PowerPoint deck or a single HTML file with speaker notes, a timer and a separate audience window.
 
 **[Try the live demo](https://mare-cmd.github.io/academic-slides/)** · [Jump to the interactive plot](https://mare-cmd.github.io/academic-slides/#3) · [日本語デモ](https://mare-cmd.github.io/academic-slides/ja.html)
 
@@ -10,7 +10,7 @@ A Codex skill for research talks, seminars and thesis defenses. Create an editab
 
 ## Try it in a browser
 
-What happens to the error when you halve the spacing between samples? Explore a five-slide talk about linear interpolation. You can try the demo without installing Codex.
+What happens to the error when you halve the spacing between samples? Explore a five-slide talk about linear interpolation. The demo runs in your browser without Codex or Claude Code.
 
 1. On [slide 3](https://mare-cmd.github.io/academic-slides/#3), drag the slider from two intervals to four. The maximum error drops from 0.0625 to 0.015625.
 2. Go to slide 4 and select a different interval count in the table. Go back one slide to see the graph update.
@@ -49,6 +49,33 @@ Use IguanaTeX for new equations if available. Otherwise give me the
 TeX source and mark each insertion point.
 ```
 
+## Install in Claude Code
+
+To use the skill across your local projects, run this command in a terminal. It puts [SKILL.md](SKILL.md) and the templates together in your [Claude Code personal skills directory](https://code.claude.com/docs/en/skills#choose-where-skills-load).
+
+```sh
+git clone https://github.com/mare-cmd/academic-slides.git "$HOME/.claude/skills/academic-slides"
+```
+
+For a single project, run the command from the project root with `.claude/skills/academic-slides` as the destination instead.
+
+Open Claude Code in the folder containing your source files. Check `/skills` for `academic-slides`. If it is missing, run `/reload-skills`. Enter either example at the Claude Code prompt, replacing the file names with your own.
+
+**HTML talk**
+
+```text
+/academic-slides Turn report.md into a seven-minute seminar talk in talk.html.
+Embed the figures for offline use and add speaker notes to each slide.
+```
+
+**PowerPoint revision**
+
+```text
+/academic-slides Revise draft.pptx for a thesis defense and save it as defense.pptx.
+Preserve the master, speaker notes and manually edited figures.
+Use IguanaTeX for new equations if available. Otherwise provide the TeX and insertion points.
+```
+
 ## Choose an output
 
 | Output | What you can edit | Requirements |
@@ -60,7 +87,7 @@ The skill provides instructions and templates. It does not install PowerPoint or
 
 ## Fonts
 
-**You can freely change any of the fonts.** You can also change just one part of the deck by asking Codex, for example, “Use Yu Gothic only for Japanese headings.” Follow any font requirements from your template or venue.
+**You can freely change any of the fonts.** You can also change just one part of the deck by asking Codex or Claude Code, for example, “Use Yu Gothic only for Japanese headings.” Follow any font requirements from your template or venue.
 
 PowerPoint and HTML share the same [typography defaults](SKILL.md#design-and-verification). Japanese headings and prose use a Gothic sans-serif. Latin letters and digits in figures and numeric table values use **DejaVu Serif**. Formulas use **Computer Modern** throughout, including the digits and symbols in a table heading such as $h^2/4$.
 
@@ -70,6 +97,6 @@ The HTML examples embed subsets of both serif fonts. For PowerPoint, check the f
 
 ## Credits and license
 
-Academic Slides builds on [Gabberflast’s academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill/tree/9f2b703ffe8d1449851617665ab1ffb3516d54ac). This independent adaptation adds a Codex workflow, standalone HTML with presenter tools, English and Japanese examples, and an IguanaTeX handoff. The original reference PDF remains available from the upstream project.
+Academic Slides builds on [Gabberflast’s academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill/tree/9f2b703ffe8d1449851617665ab1ffb3516d54ac). This independent adaptation adds instructions for Codex and Claude Code, standalone HTML with presenter tools, English and Japanese examples, and an IguanaTeX handoff. The original reference PDF remains available from the upstream project.
 
 The [MIT license](LICENSE) retains the original copyright notice. The embedded fonts have separate terms in the `font-licenses` section of each HTML file. Keep those notices when reusing the templates.

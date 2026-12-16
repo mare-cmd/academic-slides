@@ -2,7 +2,7 @@
 
 [English](README.md) · **日本語**
 
-ゼミや学会，卒論・修論の審査に向けて研究発表のスライドを作るCodexスキルです．PowerPointで編集を続けたいときはPPTXを，図を動かしながら説明したいときは発表者ツール付きのHTMLを作成できます．
+Academic Slidesは，**[Codex](#codexに導入する)** と **[Claude Code](#claude-codeに導入する)** の両方で使える研究発表用のスキルです．ゼミや学会，卒論・修論の審査に向けて，PowerPointで編集できるPPTXや，図を動かしながら説明できる発表者ツール付きのHTMLを作成できます．
 
 **[日本語デモを開く](https://mare-cmd.github.io/academic-slides/ja.html)** · [グラフを操作する](https://mare-cmd.github.io/academic-slides/ja.html#3) · [English demo](https://mare-cmd.github.io/academic-slides/)
 
@@ -10,7 +10,7 @@
 
 ## ブラウザーで試す
 
-標本点の間隔を半分にすると，線形補間の誤差はどう変わるでしょうか．全5枚の講義例で発表の流れを試せます．デモの閲覧にCodexは必要ありません．
+標本点の間隔を半分にすると，線形補間の誤差はどう変わるでしょうか．全5枚の講義例で発表の流れを試せます．デモはCodexやClaude Codeをインストールせずにブラウザーで試せます．
 
 1. [3枚目](https://mare-cmd.github.io/academic-slides/ja.html#3) でスライダーを動かして，分割数を2から4に変えてみてください．最大誤差が0.0625から0.015625に減ります．
 2. 4枚目の表で別の分割数を選び，1枚戻ってグラフの変化を確認します．
@@ -50,6 +50,33 @@ $academic-slides 添付のPowerPointを卒論審査用に改訂して．
 新しい数式はIguanaTeXを使い，利用できない場合は貼り付け用のTeXと挿入位置を示して．
 ```
 
+## Claude Codeに導入する
+
+このPCのすべてのプロジェクトで使うには，ターミナルで次のコマンドを実行します．[Claude Codeの個人用スキルフォルダー](https://code.claude.com/docs/en/skills#choose-where-skills-load)に，[SKILL.md](SKILL.md)とテンプレートがまとめて保存されます．
+
+```powershell
+git clone https://github.com/mare-cmd/academic-slides.git "$HOME/.claude/skills/academic-slides"
+```
+
+特定のプロジェクトだけで使う場合は，保存先を `.claude/skills/academic-slides` に変えて，プロジェクトのルートフォルダーで実行します．
+
+元の資料があるフォルダーでClaude Codeを起動し，`/skills` の一覧に `academic-slides` があるか確認します．表示されなければ `/reload-skills` を実行してください．次の例のファイル名を自分の資料に合わせて，Claude Codeの入力欄に貼り付けます．
+
+**HTMLでゼミ資料を作る**
+
+```text
+/academic-slides report.md をもとに，発表時間7分のゼミ資料を talk.html にまとめて．
+図はオフラインで表示できるように埋め込み，各スライドに発表者ノートを付けて．
+```
+
+**PowerPointを改訂する**
+
+```text
+/academic-slides draft.pptx を卒論審査用に改訂して，defense.pptx に保存して．
+スライドマスター，発表者ノート，手作業で調整した図は残して．
+新しい数式はIguanaTeXを使い，利用できない場合はTeXと挿入位置を示して．
+```
+
 ## 出力形式と必要な環境
 
 | 形式 | 編集できるもの | 必要な環境 |
@@ -61,7 +88,7 @@ $academic-slides 添付のPowerPointを卒論審査用に改訂して．
 
 ## フォント
 
-**フォントは自由に変更できます．** Codexに「日本語の見出しだけ游ゴシックにして」のように依頼すれば，指定した箇所だけ変更できます．テンプレートや提出先の規定がある場合は，そちらを優先します．
+**フォントは自由に変更できます．** CodexやClaude Codeに「日本語の見出しだけ游ゴシックにして」のように依頼すれば，指定した箇所だけ変更できます．テンプレートや提出先の規定がある場合は，そちらを優先します．
 
 PowerPointとHTMLの[既定のフォント](SKILL.md#design-and-verification)は，日本語の本文・見出しがゴシック体，図・グラフ内の英数字と表の数値が **DejaVu Serif**，図表内を含む数式全体が **Computer Modern** です．例えば，表の見出しの $h^2/4$ は Computer Modern，その下の数値 0.0625 は DejaVu Serif で表示します．
 
@@ -71,6 +98,6 @@ HTMLの作例には両書体の一部の文字を埋め込んでいます．Powe
 
 ## 謝辞とライセンス
 
-[Gabberflast氏のacademic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill/tree/9f2b703ffe8d1449851617665ab1ffb3516d54ac) をもとに，Codex向けの作成手順，発表者ツール付きの単体HTML，英語と日本語の作例，IguanaTeXを使った数式の扱いを加えた独立版です．元の参考PDFはリンク先のプロジェクトで参照できます．
+[Gabberflast氏のacademic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill/tree/9f2b703ffe8d1449851617665ab1ffb3516d54ac) をもとに，CodexとClaude Codeでの利用手順，発表者ツール付きの単体HTML，英語と日本語の作例，IguanaTeXを使った数式の扱いを加えた独立版です．元の参考PDFはリンク先のプロジェクトで参照できます．
 
 [MITライセンス](LICENSE) に元の著作権表示を残しています．埋め込みフォントには各HTMLの `font-licenses` 内に記載された利用条件が適用されます．テンプレートを再利用するときも表記を残してください．
